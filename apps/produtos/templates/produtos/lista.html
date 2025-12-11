@@ -1,0 +1,12 @@
+<h1>Produtos</h1>
+<a href="{% url 'adicionar_produto' %}">Adicionar Produto</a>
+
+<ul>
+    {% for p in produtos %}
+        <li>
+            <a href="{% url 'detalhe_produto' p.id %}">
+                {{ p.nome }} — R$ {{ p.preco }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,7 @@
+<h1>{{ produto.nome }}</h1>
+<p>{{ produto.descricao }}</p>
+<p>Preço: R$ {{ produto.preco }}</p>
+
+{% if produto.imagem %}
+    <img src="{{ produto.imagem.url }}" width="200">
+{% endif %}
