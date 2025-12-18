@@ -1,5 +1,16 @@
-<h1>Produtos</h1>
-<a href="{% url 'adicionar_produto' %}">Adicionar Produto</a>
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Produtos</h1>
+    {% if perms.produtos.add_produto %}
+        <div class="header-actions">
+            <a class="btn-primary" href="{% url 'adicionar_produto' %}">Adicionar Produto</a>
+            <a class="btn-secondary" href="{% url 'adicionar_categoria' %}">Adicionar Categoria</a>
+        </div>    
+    {% endif %}
+</div>
 
 <ul>
     {% for p in produtos %}
@@ -7,6 +18,15 @@
             <a href="{% url 'detalhe_produto' p.id %}">
                 {{ p.nome }} — R$ {{ p.preco }}
             </a>
+
+            {% if perms.produtos.change_produto %}
+                | <a href="{% url 'editar_produto' p.id %}">Editar</a>
+            {% endif %}
+
+            {% if perms.produtos.delete_produto %}
+                | <a href="{% url 'excluir_produto' p.id %}">Excluir</a>
+            {% endif %}
         </li>
     {% endfor %}
 </ul>
+{% endblock %}

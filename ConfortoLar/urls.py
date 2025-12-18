@@ -19,10 +19,16 @@ from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import path, include
+from django.shortcuts import redirect
+
+def index(request):
+    return redirect('produtos/')
 
 urlpatterns = [
+    path('', index, name='home'),
     path('admin/', admin.site.urls),
     path('produtos/', include('apps.produtos.urls')),
+    path('usuarios/', include('apps.usuarios.urls'))
 ]
 
 if settings.DEBUG:

@@ -1,11 +1,22 @@
-<h1>Adicionar Produto</h1>
+{% extends 'base.html' %}
 
-<form method="POST" enctype="multipart/form-data">
+{% block title %}Adicionar Produto{% endblock %}
+
+{% block content %}
+<h2>Adicionar Produto</h2>
+
+<form method="POST" enctype="multipart/form-data" class="form-produto">
     {% csrf_token %}
-    
-    <div style="width: 300px;">
+
+    {{ form.non_field_errors }}
+
+    <div class="form-fields">
         {{ form.as_p }}
     </div>
 
-    <button type="submit">Salvar</button>
+    <div class="form-actions">
+        <button type="submit" class="btn-primary">Salvar</button>
+        <a href="{% url 'lista_produtos' %}" class="btn-secondary">Cancelar</a>
+    </div>
 </form>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<h2>Login</h2>
+
+<form method="post" class="form-auth">
+    {% csrf_token %}
+
+    {{ form.non_field_errors }}
+
+    <div class="form-fields">
+        {{ form.as_p }}
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn-primary">Entrar</button>
+    </div>
+
+    <p class="form-link">
+        Não tem conta?
+        <a href="{% url 'cadastro' %}">Cadastre-se</a>
+    </p>
+</form>
+{% endblock %}
